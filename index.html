@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daisy — siempre atenta</title>
+<meta name="description" content="Tu compañera de cursada. Mira tu Blackboard, se acuerda de todo y te avisa a tiempo.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#0D0D0B;
+  --carbon:#151512;
+  --carbon-alto:#1E1E19;
+  --amarillo:#F2DC3C;
+  --crema:#F4F1E4;
+  --humo:#8C8B80;
+  --linea:rgba(242,220,60,.16);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Switzer',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--negro);color:var(--crema);
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--amarillo);color:var(--negro)}
+img,svg{display:block}
+
+#progreso{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:var(--amarillo);z-index:200;transition:width .08s linear;
+}
+
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem clamp(1.1rem,5vw,4rem);
+  background:rgba(13,13,11,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(244,241,228,.07);
+}
+.logo{
+  font-family:'Inter',-apple-system,sans-serif;
+  font-weight:700;font-size:1.32rem;letter-spacing:-.035em;
+  color:var(--crema);text-decoration:none;
+  display:inline-flex;align-items:baseline;gap:.13rem;
+}
+.logo::after{
+  content:'.';color:var(--amarillo);font-family:'Times New Roman',Times,serif;
+  font-style:italic;font-size:1.5rem;line-height:0;
+}
+.nav-links{display:flex;gap:1.7rem;align-items:center;font-size:.9rem;font-weight:500;font-family:'Inter',sans-serif}
+.nav-links a{color:var(--crema);text-decoration:none;opacity:.62;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.btn{
+  font-family:'Inter',sans-serif;
+  display:inline-block;background:var(--amarillo);color:var(--negro)!important;
+  padding:.62rem 1.3rem;border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:.9rem;opacity:1!important;letter-spacing:-.01em;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s;
+}
+.btn:hover{transform:translateY(-2px);background:#FFF04D}
+.btn:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+
+.hero{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(2rem,5vw,4.5rem);
+  align-items:center;max-width:1240px;margin:0 auto;
+  padding:clamp(2.5rem,7vh,5.5rem) clamp(1.1rem,5vw,4rem) clamp(3rem,8vh,5rem);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;
+  color:var(--amarillo);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.3rem;
+}
+.punto-vivo{width:7px;height:7px;border-radius:50%;background:var(--amarillo);animation:latir 2s ease-in-out infinite}
+@keyframes latir{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+h1{font-size:clamp(2.9rem,7.4vw,5.6rem);line-height:.94;letter-spacing:-.045em;font-weight:800;margin-bottom:1.4rem}
+h1 .script{
+  font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;
+  color:var(--amarillo);letter-spacing:-.005em;font-size:1.02em;display:inline-block;
+}
+.hero p{font-size:1.09rem;color:var(--humo);max-width:31rem;margin-bottom:2.1rem}
+.hero p strong{color:var(--crema);font-weight:600}
+.hero-ctas{display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center}
+.btn-grande{padding:.92rem 1.9rem;font-size:1rem}
+.link-sec{
+  color:var(--crema);font-weight:600;text-decoration:none;font-size:.95rem;
+  border-bottom:2px solid var(--amarillo);padding-bottom:3px;transition:opacity .2s;
+}
+.link-sec:hover{opacity:.7}
+
+.pie-chat{
+  text-align:center;font-family:'JetBrains Mono',monospace;
+  font-size:.66rem;color:var(--humo);margin-top:.85rem;letter-spacing:.05em;
+}
+.phone{
+  background:#000;border-radius:34px;padding:.6rem;
+  box-shadow:0 30px 70px -22px rgba(0,0,0,.9),0 0 0 1px rgba(242,220,60,.14);
+  max-width:376px;width:100%;margin:0 auto;
+}
+.phone-screen{background:var(--carbon);border-radius:27px;overflow:hidden;display:flex;flex-direction:column;height:552px}
+.chat-header{
+  display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;
+  background:#100F0D;border-bottom:1px solid rgba(244,241,228,.06);
+}
+.avatar{
+  width:37px;height:37px;border-radius:50%;background:var(--amarillo);
+  display:grid;place-items:center;flex-shrink:0;
+  font-family:'Inter',sans-serif;font-weight:800;font-size:1.02rem;
+  color:var(--negro);letter-spacing:-.03em;
+}
+.chat-header .nombre{font-weight:700;font-size:.95rem;letter-spacing:-.015em}
+.chat-header .estado{
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;
+  color:var(--amarillo);opacity:.85;letter-spacing:.04em;
+}
+.chat-body{
+  flex:1;padding:.9rem .85rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;
+  overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(242,220,60,.3) transparent;
+}
+.chat-body::-webkit-scrollbar{width:4px}
+.chat-body::-webkit-scrollbar-thumb{background:rgba(242,220,60,.3);border-radius:4px}
+.msg{
+  max-width:85%;padding:.58rem .8rem;border-radius:15px;
+  font-size:.795rem;line-height:1.5;white-space:pre-line;
+  opacity:0;transform:translateY(9px);
+}
+.msg.visible{animation:surgir .32s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes surgir{to{opacity:1;transform:translateY(0)}}
+.msg.daisy{background:var(--carbon-alto);color:var(--crema);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.user{background:var(--amarillo);color:var(--negro);border-bottom-right-radius:5px;align-self:flex-end;font-weight:500}
+.msg .hora{display:block;font-family:'JetBrains Mono',monospace;font-size:.6rem;opacity:.42;margin-top:.3rem;text-align:right}
+.typing{
+  align-self:flex-start;background:var(--carbon-alto);border-radius:15px;
+  border-bottom-left-radius:5px;padding:.62rem .9rem;display:none;gap:4px;
+}
+.typing.on{display:flex}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--amarillo);animation:pto 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.18s}
+.typing span:nth-child(3){animation-delay:.36s}
+@keyframes pto{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+
+.marquesina{
+  background:var(--amarillo);color:var(--negro);
+  padding:.75rem 0;overflow:hidden;white-space:nowrap;
+  border-top:1px solid var(--negro);border-bottom:1px solid var(--negro);
+}
+.marquesina-pista{display:inline-flex;gap:2.6rem;animation:correr 34s linear infinite;will-change:transform}
+.marquesina span{font-weight:700;font-size:.9rem;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:2.6rem}
+.marquesina span::after{content:'●';font-size:.5rem;opacity:.5}
+@keyframes correr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{padding:clamp(3.5rem,9vh,6.5rem) clamp(1.1rem,5vw,4rem);max-width:1240px;margin:0 auto}
+.sec-titulo{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.04em;font-weight:800;line-height:1.02;margin-bottom:.75rem}
+.sec-titulo .script{font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;color:var(--amarillo);font-size:1.1em}
+.sec-sub{color:var(--humo);max-width:36rem;margin-bottom:3rem;font-size:1.04rem}
+
+.wsp{max-width:1240px;margin:0 auto;padding:0 clamp(1.1rem,5vw,4rem)}
+.wsp-caja{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(37,211,102,.22);border-radius:calc(var(--r) + 8px);
+  background:linear-gradient(115deg,var(--carbon) 0%,#191813 55%,var(--carbon) 100%);
+  padding:clamp(1.8rem,4vw,3rem) clamp(1.5rem,4vw,3rem);
+  display:flex;align-items:center;gap:clamp(1.2rem,3vw,2.5rem);flex-wrap:wrap;
+}
+.wsp-caja::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 88% 50%,rgba(37,211,102,.14),transparent 62%);pointer-events:none;
+}
+.wsp-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--amarillo);color:var(--negro);
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:.36rem .8rem;border-radius:999px;margin-bottom:.9rem;
+}
+.wsp-txt{flex:1;min-width:270px;position:relative}
+.wsp-txt h3{font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.035em;font-weight:800;line-height:1.06;margin-bottom:.6rem}
+.wsp-txt p{color:var(--humo);font-size:1rem;max-width:34rem}
+.wsp-icono{
+  width:clamp(78px,11vw,118px);height:clamp(78px,11vw,118px);flex-shrink:0;
+  border-radius:24%;background:#25D366;
+  display:grid;place-items:center;position:relative;
+  box-shadow:0 16px 40px -14px rgba(37,211,102,.55);
+  animation:flotar 3.6s ease-in-out infinite;
+}
+@keyframes flotar{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(3deg)}}
+.wsp-icono svg{width:64%;height:64%}
+
+.grid-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1.1rem}
+.card{
+  background:var(--carbon);border:1px solid rgba(244,241,228,.07);border-radius:var(--r);
+  padding:1.7rem 1.5rem;position:relative;overflow:hidden;
+  opacity:0;transform:translateY(26px);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),border-color .25s;
+}
+.card.rev{opacity:1;transform:translateY(0)}
+.card::after{
+  content:'';position:absolute;left:0;right:0;top:0;height:2px;
+  background:var(--amarillo);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.card:hover{border-color:rgba(242,220,60,.34)}
+.card:hover::after{transform:scaleX(1)}
+.card .ico{width:42px;height:42px;border-radius:11px;background:rgba(242,220,60,.11);display:grid;place-items:center;margin-bottom:1.05rem}
+.card .ico svg{width:21px;height:21px;stroke:var(--amarillo)}
+.card h3{font-size:1.13rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.42rem}
+.card p{font-size:.93rem;color:var(--humo)}
+.card code{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:rgba(242,220,60,.12);color:var(--amarillo);padding:.08rem .35rem;border-radius:5px}
+
+.pasos-zona{
+  --carril:78px;      /* sangría del texto */
+  --eje:26px;         /* dónde cae la línea */
+  --bola:52px;        /* diámetro del número */
+  position:relative;padding-left:var(--carril);
+}
+.pasos-riel{
+  position:absolute;left:var(--eje);top:16px;bottom:16px;width:2px;
+  background:rgba(244,241,228,.1);
+}
+.pasos-riel-fill{
+  position:absolute;left:0;top:0;width:100%;height:0%;
+  background:var(--amarillo);transition:height .3s ease-out;
+}
+.paso{position:relative;margin-bottom:clamp(2.2rem,5vh,3.4rem)}
+.paso:last-child{margin-bottom:0}
+.paso-num{
+  position:absolute;
+  left:calc(var(--eje) - var(--carril) - var(--bola)/2 + 1px);
+  top:0;
+  width:var(--bola);height:var(--bola);border-radius:50%;
+  background:var(--negro);border:2px solid rgba(244,241,228,.14);
+  display:grid;place-items:center;z-index:2;
+  font-family:'JetBrains Mono',monospace;font-size:.94rem;font-weight:500;color:var(--humo);
+  transition:background .4s cubic-bezier(.34,1.56,.64,1),
+             border-color .4s ease,color .4s ease,
+             transform .4s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .4s ease;
+}
+.paso.rev .paso-num{
+  background:var(--amarillo);border-color:var(--amarillo);color:var(--negro);
+  font-weight:700;transform:scale(1.08);box-shadow:0 0 0 8px rgba(242,220,60,.1);
+}
+.paso-txt{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);
+}
+.paso.rev .paso-txt{opacity:1;transform:translateY(0)}
+.paso h3{font-size:clamp(1.2rem,2.3vw,1.5rem);font-weight:700;letter-spacing:-.028em;margin-bottom:.42rem}
+.paso p{color:var(--humo);font-size:.99rem;max-width:44rem}
+.paso .tiempo{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--amarillo);
+  letter-spacing:.11em;text-transform:uppercase;display:block;margin-bottom:.4rem;
+}
+.paso code{
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;
+  background:rgba(242,220,60,.12);color:var(--amarillo);
+  padding:.1rem .4rem;border-radius:5px;white-space:nowrap;
+}
+.franja{
+  background:var(--carbon);border:1px solid rgba(244,241,228,.07);
+  border-radius:calc(var(--r) + 8px);padding:clamp(2rem,5vw,3.4rem);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+}
+.mem-list{display:flex;flex-direction:column;gap:.6rem}
+.mem-item{
+  background:var(--negro);border:1px solid rgba(244,241,228,.08);
+  border-radius:11px;padding:.75rem .9rem;display:flex;gap:.65rem;align-items:flex-start;font-size:.85rem;
+  opacity:0;transform:translateX(18px);
+  transition:opacity .5s ease,transform .5s ease,border-color .25s;
+}
+.mem-item.rev{opacity:1;transform:translateX(0)}
+.mem-item:hover{border-color:rgba(242,220,60,.3)}
+.mem-item .tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--amarillo);flex-shrink:0;padding-top:.08rem}
+
+#probar{
+  background:var(--amarillo);color:var(--negro);
+  max-width:none;margin:0;position:relative;overflow:hidden;
+  padding:clamp(3.5rem,10vh,7rem) clamp(1.1rem,5vw,4rem);
+}
+.epico-inner{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.gorila{position:absolute;right:-4%;bottom:-8%;width:min(46vw,540px);opacity:.13;pointer-events:none;z-index:1}
+.epico-kicker{
+  font-family:'Times New Roman',Times,serif;font-style:italic;
+  font-size:clamp(1.7rem,4vw,3rem);line-height:1.16;margin-bottom:2.6rem;
+  opacity:0;transform:translateY(20px);transition:all .7s cubic-bezier(.22,1,.36,1);
+}
+.epico-kicker.rev{opacity:1;transform:translateY(0)}
+.epico-titulo{font-size:clamp(2.9rem,9.5vw,7.4rem);font-weight:900;letter-spacing:-.055em;line-height:.88;margin-bottom:1.3rem}
+.epico-titulo .linea{display:block;overflow:hidden}
+.epico-titulo .linea span{display:block;transform:translateY(105%);transition:transform .78s cubic-bezier(.22,1,.36,1)}
+.epico-titulo.rev .linea span{transform:translateY(0)}
+.epico-titulo .linea:nth-child(2) span{transition-delay:.11s}
+.epico-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start;margin-top:2.4rem}
+.epico-grid > div p{font-size:1.06rem;max-width:32rem;margin-bottom:1.6rem;opacity:.82}
+.lista-check{list-style:none;display:flex;flex-direction:column;gap:.72rem;font-size:.98rem}
+.lista-check li{display:flex;gap:.65rem;align-items:flex-start;font-weight:500}
+.lista-check li svg{width:18px;height:18px;flex-shrink:0;margin-top:.22rem}
+
+.form-prueba{
+  background:var(--negro);color:var(--crema);
+  border-radius:calc(var(--r) + 4px);padding:clamp(1.6rem,3.4vw,2.2rem);
+  box-shadow:0 26px 60px -26px rgba(0,0,0,.55);display:flex;flex-direction:column;
+}
+.form-prueba h3{font-size:1.42rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.3rem}
+.form-prueba .sub{color:var(--humo);font-size:.9rem;margin-bottom:1.4rem}
+.form-prueba label{font-size:.82rem;font-weight:600;margin:.95rem 0 .35rem;display:block}
+.form-prueba label:first-of-type{margin-top:0}
+.form-prueba .opt{font-weight:400;color:var(--humo)}
+.form-prueba input,.form-prueba select,.form-prueba textarea{
+  width:100%;padding:.72rem .85rem;
+  border:1px solid rgba(244,241,228,.14);border-radius:10px;
+  font-family:inherit;font-size:.95rem;color:var(--crema);background:var(--carbon);
+  transition:border-color .18s,box-shadow .18s;
+}
+.form-prueba input::placeholder,.form-prueba textarea::placeholder{color:rgba(140,139,128,.6)}
+.form-prueba input:focus,.form-prueba select:focus,.form-prueba textarea:focus{
+  outline:none;border-color:var(--amarillo);box-shadow:0 0 0 3px rgba(242,220,60,.16);
+}
+.form-prueba input.error{border-color:#E0563F;box-shadow:0 0 0 3px rgba(224,86,63,.16)}
+.form-prueba textarea{resize:vertical;min-height:74px}
+.btn-full{width:100%;text-align:center;margin-top:1.5rem;border:none;cursor:pointer;font-family:inherit;font-size:1rem;padding:.92rem}
+.nota-form{font-size:.8rem;color:var(--humo);text-align:center;margin-top:.9rem;line-height:1.45}
+.nota-form.err{color:#E0563F;font-weight:600}
+.form-prueba.enviado{text-align:center;justify-content:center;min-height:340px}
+
+footer{
+  border-top:1px solid rgba(244,241,228,.08);
+  padding:2.2rem clamp(1.1rem,5vw,4rem);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  font-size:.85rem;color:var(--humo);max-width:1240px;margin:0 auto;
+}
+footer a{color:var(--crema);text-decoration:none;border-bottom:1px solid var(--amarillo)}
+footer .marca{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.06em}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-inline:auto}
+  .hero-ctas{justify-content:center}
+  .phone{max-width:330px}
+  .phone-screen{height:482px}
+  .franja,.epico-grid{grid-template-columns:1fr}
+  .nav-links a:not(.btn){display:none}
+  .pasos-zona{--carril:60px;--eje:21px;--bola:44px}
+  .paso-num{font-size:.84rem}
+  .gorila{width:70vw;right:-16%;opacity:.09}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .msg,.card,.paso-txt,.mem-item,.epico-kicker{opacity:1;transform:none}
+  .epico-titulo .linea span{transform:none}
+  .marquesina-pista{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progreso"></div>
+
+<nav>
+  <a class="logo" href="#top" aria-label="Daisy — inicio">Daisy</a>
+  <div class="nav-links">
+    <a href="#que-hace">Qué hace</a>
+    <a href="#empezar">Cómo empezar</a>
+    <a href="#memoria">Memoria</a>
+    <a class="btn" href="#probar">Pedir acceso</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow"><span class="punto-vivo"></span>Siempre atenta · versión de prueba</span>
+    <h1>La más <span class="script">organizada</span> de la cursada.</h1>
+    <p>Daisy mira tu Blackboard todo el día, se acuerda de lo que te dicen los profes y te avisa antes de que sea tarde. <strong>Vos cursás; ella lleva la agenda.</strong></p>
+    <div class="hero-ctas">
+      <a class="btn btn-grande" href="#probar">Pedir mi acceso</a>
+      <a class="link-sec" href="#empezar">Ver cómo funciona</a>
+    </div>
+  </div>
+
+  <div class="phone" aria-label="Conversación de ejemplo con Daisy en Telegram">
+    <div class="phone-screen">
+      <div class="chat-header">
+        <div class="avatar">D</div>
+        <div>
+          <div class="nombre">Daisy</div>
+          <div class="estado">bot · en línea</div>
+        </div>
+      </div>
+      <div class="chat-body" id="chat"></div>
+    </div>
+    <p class="pie-chat">Conversación real con Daisy · 25/08</p>
+  </div>
+</section>
+
+<div class="marquesina" aria-hidden="true">
+  <div class="marquesina-pista" id="pista"></div>
+</div>
+
+<div class="wsp" style="padding-top:clamp(3rem,7vh,4.5rem)">
+  <div class="wsp-caja">
+    <div class="wsp-txt">
+      <span class="wsp-badge">Próxima actualización</span>
+      <h3>Daisy llega a WhatsApp</h3>
+      <p>Estamos llevando Daisy al lugar donde ya tenés todas tus conversaciones. Misma compañera, mismo criterio, sin instalar nada nuevo. Si pedís tu acceso ahora, entrás primero cuando esté lista.</p>
+    </div>
+    <div class="wsp-icono" aria-hidden="true">
+      <svg viewBox="0 0 32 32" role="img">
+        <path fill="#FFFFFF" d="M16.04 4.5c-6.34 0-11.49 5.15-11.5 11.48 0 2.03.53 4.01 1.54 5.76L4.44 27.5l5.9-1.55a11.47 11.47 0 0 0 5.7 1.5h.01c6.34 0 11.49-5.15 11.5-11.48a11.4 11.4 0 0 0-3.36-8.13 11.4 11.4 0 0 0-8.14-3.34zm0 21.05h-.01a9.54 9.54 0 0 1-4.86-1.33l-.35-.21-3.61.95.96-3.52-.23-.36a9.5 9.5 0 0 1-1.46-5.09c0-5.27 4.29-9.55 9.57-9.55a9.5 9.5 0 0 1 6.76 2.81 9.48 9.48 0 0 1 2.79 6.75c0 5.27-4.29 9.55-9.56 9.55z"/>
+        <path fill="#FFFFFF" d="M21.28 18.45c-.29-.14-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.29-.74.93-.91 1.12-.17.19-.33.22-.62.07-.29-.14-1.21-.45-2.31-1.42-.85-.76-1.43-1.7-1.6-1.99-.17-.29-.02-.44.13-.59.13-.13.29-.33.43-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.64-1.55-.88-2.12-.23-.56-.47-.48-.64-.49l-.55-.01c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.38s1.02 2.76 1.17 2.95c.14.19 2.01 3.07 4.88 4.31.68.29 1.21.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33z"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="que-hace">
+  <h2 class="sec-titulo">Todo esto, <span class="script">sin pedírselo</span></h2>
+  <p class="sec-sub">Trabaja sola en segundo plano y te habla solo cuando hay algo que te sirve saber.</p>
+  <div class="grid-f">
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M2 12a10 10 0 0 1 20 0"/><circle cx="12" cy="12" r="1.6" fill="#F2DC3C"/></svg></div>
+      <h3>Vigila tu Blackboard</h3>
+      <p>Chequea la materia del día cada 10 segundos. Material nuevo, tareas con fecha, cambios del profe: te enterás al instante, no el domingo a la noche.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
+      <h3>Recordatorios en tu idioma</h3>
+      <p>«Recordame el domingo a la noche repasar límites» alcanza. Entiende horas, días y «esta noche». Sin formularios.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6v1a4 4 0 0 0 8 0v-1a3 3 0 0 0 0-6V7a4 4 0 0 0-4-4z"/></svg></div>
+      <h3>Se acuerda de todo</h3>
+      <p>«La profe dijo que L'Hôpital entra» queda anotado. Y también lo que <em>no</em> entra, para que no estudies de más.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7.5h7M8 11h7"/></svg></div>
+      <h3>Lee tus apuntes</h3>
+      <p>Descarga e indexa cada PDF que suben los profes. Cuando preguntás por un tema, responde con el material real de tu materia.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></div>
+      <h3>Se adapta al cuatrimestre</h3>
+      <p>«Arranco cuatrimestre nuevo» y listo. <code>«saqué Álgebra»</code>, <code>«agregá Física los martes»</code>. Sin tocar una configuración.</p>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.4 6.2 6.6.3-5.2 4.1 1.8 6.4L12 16.4 6.4 20l1.8-6.4L3 9.5l6.6-.3z"/></svg></div>
+      <h3>Prioriza por vos</h3>
+      <p>No te tira una lista: te dice qué es lo más urgente ahora y por qué. Como la compañera que ya se organizó.</p>
+    </div>
+  </div>
+</section>
+
+<section id="empezar">
+  <h2 class="sec-titulo">Empezar toma <span class="script">dos minutos</span></h2>
+  <p class="sec-sub">No instalás nada. Daisy ya está corriendo: vos solo te sumás.</p>
+
+  <div class="pasos-zona" id="pasosZona">
+    <div class="pasos-riel"><div class="pasos-riel-fill" id="rielFill"></div></div>
+
+    <div class="paso">
+      <div class="paso-txt">
+        <span class="tiempo">20 segundos</span>
+        <h3>Pedís tu acceso</h3>
+        <p>Dejás tu carrera y tu usuario de Telegram acá abajo. Te mandamos el link del bot.</p>
+      </div>
+      <div class="paso-num">01</div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-txt">
+        <span class="tiempo">90 segundos</span>
+        <h3>Daisy te hace cuatro preguntas</h3>
+        <p>Cómo te llamás, qué carrera, tu usuario de Blackboard y tus materias. Es una charla, no un formulario.</p>
+      </div>
+      <div class="paso-num">02</div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-txt">
+        <span class="tiempo">Y ya está</span>
+        <h3>Empieza a mirar sola</h3>
+        <p>Desde ese momento no hacés nada más. Le hablás cuando querés: <code>«qué tengo mañana»</code>, <code>«qué entra en el parcial»</code>.</p>
+      </div>
+      <div class="paso-num">03</div>
+    </div>
+  </div>
+</section>
+
+<section id="memoria">
+  <div class="franja">
+    <div>
+      <h2 class="sec-titulo" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Abrile la cabeza <span class="script">cuando quieras</span></h2>
+      <p style="color:var(--humo);font-size:1.02rem">Nada de cajas negras. Ves cada cosa que aprendió, con un botón para borrarla. Y cuando cambiás de cuatrimestre, lo viejo se guarda pero deja de molestar.</p>
+    </div>
+    <div class="mem-list">
+      <div class="mem-item"><span class="tag">[entra]</span>L'Hôpital entra en el 1er parcial de Análisis</div>
+      <div class="mem-item"><span class="tag">[no entra]</span>Integrales no se toma este parcial</div>
+      <div class="mem-item"><span class="tag">[profe]</span>La de Métodos toma mucho de los TP grupales</div>
+      <div class="mem-item"><span class="tag">[nota]</span>Te sacaste 8 en el TP de Base de Datos</div>
+      <div class="mem-item"><span class="tag">[fecha]</span>1er Parcial de Estructura: 15/09 — confirmado</div>
+    </div>
+  </div>
+</section>
+
+<section id="probar">
+  <svg class="gorila" viewBox="0 0 640 640" aria-hidden="true">
+    <path fill="#0D0D0B" d="M487 82c8 4 12 12 16 20 6 12 14 22 25 30 12 9 21 20 24 35 3 14-3 27-13 37-6 6-8 12-6 20 3 12-2 22-11 30-5 4-7 9-6 15 2 14-4 25-15 33-7 5-10 11-10 19 1 30 0 60 1 90 1 12 5 23 12 33 8 12 6 22-7 28-14 7-29 9-44 6-12-3-18-11-19-23-1-14-1-28-1-42 0-6-2-9-8-10-26-4-51-11-75-22-6-3-9-1-12 4-9 16-19 31-31 45-4 5-5 10-4 16 2 13 3 26 4 39 1 13-5 20-18 22-13 2-26 2-39-1-13-4-16-13-9-24 7-11 11-23 12-36 1-16 0-32 0-48 0-5-1-8-7-9-32-5-60-19-84-41-24-22-38-49-42-81-2-19-1-38 3-57 6-27 20-49 42-65 24-18 51-27 81-30 26-3 51 0 76 7 6 2 10 1 14-4 14-17 31-31 51-41 14-7 28-11 43-13 20-3 39 0 58 6 4 1 8 3 10 6z"/>
+  </svg>
+
+  <div class="epico-inner">
+    <p class="epico-kicker">«Terminó la facu,<br>con un promedio de diez.»</p>
+
+    <h2 class="epico-titulo">
+      <span class="linea"><span>Probala este</span></span>
+      <span class="linea"><span>cuatrimestre.</span></span>
+    </h2>
+
+    <div class="epico-grid">
+      <div>
+        <p>Daisy está en prueba abierta para estudiantes. Es gratis, no pide tarjeta, y la dejás cuando quieras.</p>
+        <ul class="lista-check">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#0D0D0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>Probada en la <strong>UP</strong>. Debería andar en cualquier facultad con Blackboard Ultra, pero todavía no lo garantizo</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#0D0D0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>Solo necesitás Telegram — WhatsApp está en camino</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#0D0D0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>Tus datos viven en un servidor propio, no en la nube de nadie</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#0D0D0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>Borrás todo lo que sabe de vos cuando se te cante</li>
+        </ul>
+      </div>
+
+      <form class="form-prueba" id="formPrueba" novalidate>
+        <h3>Pedir mi acceso</h3>
+        <p class="sub">Te escribimos por Telegram en menos de 24 h.</p>
+
+        <label for="nombre">Cómo te llamás</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Emiliano" autocomplete="given-name" required>
+
+        <label for="carrera">Qué carrera cursás</label>
+        <input id="carrera" name="carrera" type="text" placeholder="Ingeniería Informática — UP" required>
+
+        <label for="telegram">Tu usuario de Telegram</label>
+        <input id="telegram" name="telegram" type="text" placeholder="@tuusuario" required>
+
+        <label for="materias">Cuántas materias tenés este cuatrimestre</label>
+        <select id="materias" name="materias">
+          <option>1 a 3</option>
+          <option selected>4 a 6</option>
+          <option>7 o más</option>
+        </select>
+
+        <label for="motivo">¿Qué te gustaría que te resuelva? <span class="opt">(opcional)</span></label>
+        <textarea id="motivo" name="motivo" rows="3" placeholder="Me entero tarde de las cosas que suben los profes..."></textarea>
+
+        <button type="submit" class="btn btn-full">Pedir acceso</button>
+        <p class="nota-form" id="notaForm">Sin tarjeta. Sin instalar nada.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Hecho por Emiliano para sobrevivir la facu · <a href="https://github.com/Onaai/Daisy" target="_blank" rel="noopener">código abierto</a></span>
+  <span class="marca">Daisy v2.4</span>
+</footer>
+
+<script>
+// Poné acá tu mail de contacto
+const CONTACTO = 'onaai.daisy@gmail.com';
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Barra de progreso */
+const barra = document.getElementById('progreso');
+function actualizarProgreso(){
+  const h = document.documentElement;
+  const total = h.scrollHeight - h.clientHeight;
+  barra.style.width = total > 0 ? (h.scrollTop / total) * 100 + '%' : '0%';
+}
+addEventListener('scroll', actualizarProgreso, {passive:true});
+actualizarProgreso();
+
+/* Marquesina */
+const FRASES = ['Siempre atenta','Te avisa antes de que sea tarde','Se acuerda de lo que dijo el profe',
+                'Sabe qué entra y qué no','Prioriza por vos','Gratis para estudiantes','WhatsApp en camino'];
+document.getElementById('pista').innerHTML = [...FRASES, ...FRASES].map(f => '<span>' + f + '</span>').join('');
+
+/* Chat */
+const GUION = [
+  {q:true,  t:"Daisy, que ondaa", h:"23:55"},
+  {q:false, t:"¿Qué? ¿Qué pasó?\n\nHabla che, ¿algo salió mal en las materias? ¿Te enteraste de algo nuevo de los parciales? ¿O solo me saludás? 😏", h:"23:55"},
+  {q:true,  t:"Venía para saludar, sabés de algún parcial próximo??", h:"23:55"},
+  {q:false, t:"¡Ey, qué onda! Dale, te cuento.\n\nPróximo parcial confirmado:\n📅 1er Parcial de Análisis Matemático — 27/04, 08:00 hs", h:"23:55"},
+  {q:false, t:"Ahora bien — mirá lo que tenés acá. Nueve autoevaluaciones sin fecha de Análisis es bastante. No son opcionales, son para que vos mismo verifiques que entendés los temas antes del parcial.", h:"23:55"},
+  {q:false, t:"Mi consejo: no las dejes para último momento. El 1er parcial cubre justamente lo que esas autoevaluaciones preguntan: funciones, límites, continuidad, derivadas, L'Hôpital.\n\n¿Querés que te arme un plan para irlas haciendo de acá al 27/04?", h:"23:55"},
+];
+
+const chat = document.getElementById('chat');
+function burbujaTyping(){
+  const d = document.createElement('div');
+  d.className = 'typing on';
+  d.innerHTML = '<span></span><span></span><span></span>';
+  return d;
+}
+function scrollSuave(){
+  chat.scrollTo({top: chat.scrollHeight, behavior: 'smooth'});
+}
+function pintar(m){
+  const b = document.createElement('div');
+  b.className = 'msg visible ' + (m.q ? 'user' : 'daisy');
+  b.textContent = m.t;
+  const hora = document.createElement('span');
+  hora.className = 'hora';
+  hora.textContent = m.h;
+  b.appendChild(hora);
+  chat.appendChild(b);
+  requestAnimationFrame(scrollSuave);
+}
+async function reproducir(){
+  if (reduce){ GUION.forEach(pintar); return; }
+  let anterior = null;
+  for (const m of GUION){
+    // Pausa corta si Daisy encadena varios mensajes seguidos
+    const encadena = anterior !== null && anterior === m.q && !m.q;
+    await new Promise(r => setTimeout(r, encadena ? 480 : (m.q ? 700 : 380)));
+    if (!m.q){
+      const p = burbujaTyping();
+      chat.appendChild(p);
+      requestAnimationFrame(scrollSuave);
+      // Tiempo de tipeo proporcional al largo, con techo
+      await new Promise(r => setTimeout(r, Math.min(500 + m.t.length * 6, 1900)));
+      p.remove();
+    }
+    pintar(m);
+    anterior = m.q;
+  }
+  // Al terminar, volver al principio para que se pueda leer entero
+  await new Promise(r => setTimeout(r, 2600));
+  chat.scrollTo({top: 0, behavior: 'smooth'});
+}
+new IntersectionObserver((e, o) => {
+  if (e[0].isIntersecting){ reproducir(); o.disconnect(); }
+}, {threshold:.3}).observe(document.querySelector('.phone'));
+
+/* Reveals */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      setTimeout(() => e.target.classList.add('rev'), (e.target.dataset.d || 0) * 85);
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold:.18});
+document.querySelectorAll('.card').forEach((el,i) => { el.dataset.d = i % 3; obs.observe(el); });
+document.querySelectorAll('.mem-item').forEach((el,i) => { el.dataset.d = i; obs.observe(el); });
+document.querySelectorAll('.epico-kicker, .epico-titulo').forEach(el => obs.observe(el));
+
+/* Pasos: números que se encienden + riel que se llena */
+document.querySelectorAll('.paso').forEach(p => {
+  new IntersectionObserver((entries, o) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add('rev'); o.unobserve(e.target); }
+    });
+  }, {threshold:.45}).observe(p);
+});
+
+const zona = document.getElementById('pasosZona');
+const relleno = document.getElementById('rielFill');
+function llenarRiel(){
+  if (!zona || reduce) return;
+  const r = zona.getBoundingClientRect();
+  const avance = (innerHeight * 0.62 - r.top) / r.height;
+  relleno.style.height = Math.max(0, Math.min(1, avance)) * 100 + '%';
+}
+addEventListener('scroll', llenarRiel, {passive:true});
+llenarRiel();
+
+/* Formulario */
+const form = document.getElementById('formPrueba');
+const nota = document.getElementById('notaForm');
+const okTelegram = v => /^[a-zA-Z0-9_]{4,32}$/.test(v.trim().replace(/^@/, ''));
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nombre = form.nombre.value.trim();
+  const carrera = form.carrera.value.trim();
+  const telegram = form.telegram.value.trim();
+  const materias = form.materias.value;
+  const motivo = form.motivo.value.trim();
+
+  [form.nombre, form.carrera, form.telegram].forEach(i => i.classList.remove('error'));
+  nota.className = 'nota-form';
+
+  if (!nombre || !carrera || !telegram){
+    if (!nombre) form.nombre.classList.add('error');
+    if (!carrera) form.carrera.classList.add('error');
+    if (!telegram) form.telegram.classList.add('error');
+    nota.textContent = 'Completá nombre, carrera y tu usuario de Telegram.';
+    nota.classList.add('err');
+    return;
+  }
+  if (!okTelegram(telegram)){
+    form.telegram.classList.add('error');
+    nota.textContent = 'Ese usuario de Telegram no parece válido. Ej: @emiliano';
+    nota.classList.add('err');
+    return;
+  }
+
+  const arroba = telegram.startsWith('@') ? telegram : '@' + telegram;
+  const asunto = encodeURIComponent('Acceso a Daisy — ' + nombre);
+  const cuerpo = encodeURIComponent(
+    'Nombre: ' + nombre + '\nCarrera: ' + carrera + '\nTelegram: ' + arroba +
+    '\nMaterias este cuatrimestre: ' + materias +
+    '\nQué le gustaría resolver: ' + (motivo || '(no indicó)') + '\n'
+  );
+  location.href = 'mailto:' + CONTACTO + '?subject=' + asunto + '&body=' + cuerpo;
+
+  form.classList.add('enviado');
+  form.innerHTML =
+    '<h3>Listo, ' + nombre.split(' ')[0] + '</h3>' +
+    '<p class="sub" style="font-size:.98rem;line-height:1.6;margin-top:.7rem">' +
+    'Se abrió tu correo con el pedido cargado — solo tenés que enviarlo.<br><br>' +
+    'Te escribimos a <strong style="color:var(--amarillo)">' + arroba + '</strong> ' +
+    'en menos de 24 h con el link del bot.</p>';
+});
+</script>
+</body>
+</html>
